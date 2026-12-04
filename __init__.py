@@ -19,7 +19,7 @@ class HelloWorldConfig(BaseModel):
     name: Literal["Bob", "Alice"] = "Bob"
 
 
-@extension(identifier="Example.HelloWorld")
+@extension(identifier="Shasnow.HelloWorld")
 class HelloWorldExtension(BaseExtension[HelloWorldConfig]):
     """打印一条可配置的消息。"""
 

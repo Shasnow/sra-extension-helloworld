@@ -1,5 +1,5 @@
 {
-  "identifier": "Example.HelloWorld",
+  "identifier": "Shasnow.HelloWorld",
   "version": "1.0.0",
   "display": {
     "zh-CN": {
@@ -11,7 +11,7 @@
       "description": "A minimal SRA extension repository template"
     }
   },
-  "author": "Example",
-  "license": "MIT",
-  "homepage": "https://github.com/Example/HelloWorld"
+  "author": "Shasnow",
+  "license": "AGPLv3",
+  "homepage": "https://github.com/Shasnow/sra-extension-helloworld"
 }
