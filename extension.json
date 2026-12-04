@@ -1,6 +1,5 @@
 {
   "identifier": "Example.HelloWorld",
-  "extension_id": "HelloWorldExample",
   "version": "1.0.0",
   "display": {
     "zh-CN": {

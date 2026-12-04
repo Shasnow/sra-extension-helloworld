@@ -1,6 +1,6 @@
 """扩展仓库模板示例：演示配置模型与 ``run()`` 执行逻辑。
 
-``extension_id`` 必须与 ``extension.json`` 中的 ``extension_id`` 一致；
+运行时 id 固定使用 ``extension.json`` 中的 ``identifier``；
 展示名、说明与字段文案放在 ``locales/*.json``。
 """
 import time
@@ -19,7 +19,7 @@ class HelloWorldConfig(BaseModel):
     name: Literal["Bob", "Alice"] = "Bob"
 
 
-@extension(extension_id="HelloWorldExample")
+@extension(identifier="Example.HelloWorld")
 class HelloWorldExtension(BaseExtension[HelloWorldConfig]):
     """打印一条可配置的消息。"""
 

@@ -10,12 +10,11 @@
 | 字段 | 要求 |
 |---|---|
 | `identifier` | `Publisher.Extension`，只能有一个点，每段只含字母、数字、下划线 |
-| `extension_id` | 运行时 id，需与 `__init__.py` 中 `@extension(extension_id=...)` 一致 |
-| `version` | 与 Release 标签一致，例如 `1.0.0` |
+| `version` | 发布版本；CI 会用 tag（去掉前缀 `v`）覆盖，建议与 tag 保持一致 |
 | `display` | 至少包含一种语言的展示名与说明 |
 | `author` / `license` | 作者与 SPDX 许可证 |
 
-`extension_id` 不能占用内置扩展的 id。
+运行时 id 固定等于 `identifier`，`__init__.py` 的 `@extension(identifier=...)` 使用该值。第三方扩展的 id 带点，与内置扩展的裸 id（如 `CurrencyWarsPlus`）天然不冲突。
 同时修改 `locales/*.json` 中的展示名、说明与配置字段文案。
 
 ## 2. 本地调试
@@ -30,27 +29,31 @@
 
 ```text
 extension reload
-extension run HelloWorldExample
+extension run Example.HelloWorld
 ```
 
 `extension config` 可以查看/修改扩展配置，`extension schema` 可以查看配置表单结构。
 
 ## 3. 发布产物
 
-更新 `extension.json` 的 `version` 后打标签并推送：
+打标签并推送，CI 会使用标签作为版本号（自动去掉前缀 `v`）：
 
 ```bash
-git tag 1.0.0
-git push origin 1.0.0
+git tag 0.0.1
+git push origin 0.0.1
 ```
 
-GitHub Actions 会运行 `scripts/build_release.py`，生成
-`dist/<identifier>-<version>.zip` 并创建同名 Release。本地也可以手动打包：
+GitHub Actions 会运行 `scripts/build_release.py --version "${tag}"`，生成
+`dist/<identifier>-<version>.zip` 并创建同名 Release。版本号优先取 `--version`，
+未提供时使用 `extension.json`。本地打包：
 
 ```bash
+python scripts/build_release.py --version 0.0.1
+# 或使用 extension.json 中的版本
 python scripts/build_release.py
 ```
 
+建议仍同步更新 `extension.json` 的 `version`，保持源码与发布一致。
 输出中的 `size` 与 `sha256` 即索引清单需要的值。
 
 ## 4. 提交到索引仓库
@@ -68,6 +71,6 @@ python scripts/submit.py --interactive
 
 - zip 顶层必须只有一个目录，且目录名等于 `identifier`；
 - 包内必须包含 `__init__.py` 与 `extension.json`；
-- 包内 `extension.json` 的 `identifier`、`extension_id`、`version` 必须与索引清单一致；
+- 包内 `extension.json` 的 `identifier`、`version` 必须与索引清单一致；
 - 不要包含 `.exe`、`.dll`、`.pyd`、`.pyc`、`.so`、`.dylib` 或 `__pycache__`；
 - 扩展在 SRA 进程内运行，请只声明实际需要的 `capabilities`。
