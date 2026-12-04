@@ -1,0 +1,9 @@
+{
+  "name": "Hello World Пример расширения",
+  "description": "Минимальный шаблон репозитория расширения SRA",
+  "message.description": "Сообщение для вывода",
+  "repeat.description": "Число повторов",
+  "delay.description": "Задержка между повторами",
+  "say.description": "Выводить сообщение с именем в начале",
+  "name.description": "Имя"
+}

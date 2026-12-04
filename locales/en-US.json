@@ -1,0 +1,9 @@
+{
+  "name": "Hello World Example",
+  "description": "A minimal SRA extension repository template",
+  "message.description": "Message to print",
+  "repeat.description": "Repeat count",
+  "delay.description": "Delay between repetitions",
+  "say.description": "Print the message prefixed with the name",
+  "name.description": "Name"
+}

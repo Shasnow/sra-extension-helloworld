@@ -1,0 +1,18 @@
+{
+  "identifier": "Example.HelloWorld",
+  "extension_id": "HelloWorldExample",
+  "version": "1.0.0",
+  "display": {
+    "zh-CN": {
+      "name": "Hello World 示例扩展",
+      "description": "演示 SRA 扩展仓库模板"
+    },
+    "en-US": {
+      "name": "Hello World Example",
+      "description": "A minimal SRA extension repository template"
+    }
+  },
+  "author": "Example",
+  "license": "MIT",
+  "homepage": "https://github.com/Example/HelloWorld"
+}
