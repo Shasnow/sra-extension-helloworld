@@ -18,10 +18,10 @@ jobs:
           python-version: "3.12"
 
       - name: 打包并计算校验值
-        run: python scripts/build_release.py --version "${GITHUB_REF_NAME#v}" | tee build.txt
+        run: python scripts/build_release.py --version "${GITHUB_REF_NAME#v}" | tee "$RUNNER_TEMP/build.txt"
 
       - name: 输出清单信息
-        run: cat build.txt >> "$GITHUB_STEP_SUMMARY"
+        run: cat "$RUNNER_TEMP/build.txt" >> "$GITHUB_STEP_SUMMARY"
 
       - name: 发布 Release
         env:
