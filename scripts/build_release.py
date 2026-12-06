@@ -24,7 +24,7 @@ DIST = ROOT / "dist"
 # 仅排除开发用文件，其余目录（如子包、资源）会原样打入扩展包
 EXCLUDED_DIRS = {".git", ".github", ".idea", ".vscode", ".venv", "dist",
                  "__pycache__", "scripts", "tests"}
-EXCLUDED_FILES = {".gitignore", ".gitattributes", ".editorconfig", "README.md", "build.txt"}
+EXCLUDED_FILES = {".gitignore", ".gitattributes", ".editorconfig", "build.txt"}
 EXCLUDED_SUFFIXES = {".pyc", ".pyo"}
 
 
